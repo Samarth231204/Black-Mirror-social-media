@@ -31,4 +31,17 @@ const swipeYes = (from, to) => {
 }
 
 swipeYes("Samarth", "Tara");
+swipeYes("Anurag", "Maya");
 console.log(swipes);
+
+
+const hasSwiped = (person1, person2) => {
+    return swipes.some((swipe) => swipe.from === person1 &&
+    swipe.to === person2);
+}
+console.log(hasSwiped("Samarth", "Tara"));
+
+const isMatch = (person1, person2) => {
+    return hasSwiped(person1, person2) && hasSwiped(person2, person1);
+}
+console.log(isMatch("Samarth", "Tara"));
