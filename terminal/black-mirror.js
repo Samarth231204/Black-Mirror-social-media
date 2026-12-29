@@ -82,6 +82,9 @@ function lockPerson(name){
 
 const swipes = [];
 const swipeYes = (from, to) => {
+    if (from === to) {
+        return console.log("You can't swipe on yourself");
+    }
     const person1 = findProfile(profiles, from);
     const person2 = findProfile(profiles, to);
 
@@ -96,3 +99,10 @@ const swipeYes = (from, to) => {
         console.log(getLockMessage(from, to, 0))
     }
 }
+
+swipeYes("Samarth", "Tara");   
+swipeYes("Aman", "Maya");      
+swipeYes("Tara", "Samarth");   
+swipeYes("Samarth", "Maya");   
+swipeYes("Aman", "Aman");      
+console.log(getAvailableProfiles(profiles).map((profile) => profile.name));
