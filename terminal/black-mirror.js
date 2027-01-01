@@ -4,14 +4,14 @@ import { addSwipe, isMatch } from "./swipes.js";
 
 function swipeYes(from, to) {
     if (from === to) {
-        return console.log("You can't swipe on yourself");
+        throw new Error ("You can't swipe on yourself");
     }
 
     const person1 = findProfile(from);
     const person2 = findProfile(to);
 
     if (person1.isLocked || person2.isLocked) {
-        return console.log("Swipe not allowed: someone is locked");
+        throw new Error("someone is locked");
     }
 
     addSwipe(from, to);
@@ -25,9 +25,20 @@ function swipeYes(from, to) {
 }
 
 // Demo
-swipeYes("Samarth", "Tara");
-swipeYes("Aman", "Maya");
-swipeYes("Tara", "Samarth");
-swipeYes("Samarth", "Maya");
-swipeYes("Aman", "Aman");
+const swipes = [
+    { from:"Samarth", to:"Tara"},
+    { from:"Aman", to:"Maya"},
+    { from:"Tara", to:"Samarth"},
+    { from:"Samarth", to:"Maya"},
+    { from:"Aman", to:"Aman"}
+
+];
+for(const swipe of swipes){
+    try{
+        swipeYes(swipe.from, swipe.to)
+    }
+    catch(error){
+        console.log(`Swipe not allowed: ${error.message}`)
+    }
+}
 console.log(getAvailableProfiles().map((profile) => profile.name));
