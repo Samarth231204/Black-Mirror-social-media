@@ -26,7 +26,11 @@ const profiles = [
 ]
 
 export function findProfile(name){
-    return profiles.find((profile) => profile.name === name);
+    const profileFound =  profiles.find((profile) => profile.name === name);
+    if(!profileFound){
+        throw new Error(`profile not found: ${name}`)
+    }
+    return profileFound;
 }
 
 export function getAvailableProfiles(){
@@ -36,3 +40,4 @@ export function getAvailableProfiles(){
 export function lockPerson(name){
     findProfile(name).isLocked = true;
 }
+
